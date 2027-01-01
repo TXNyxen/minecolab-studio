@@ -60,6 +60,10 @@ Mi unidad/
 - El panel está hecho solo con widgets de Python: si no aparece o se queda colgado, vuelve a ejecutar la celda 4.
 - Para Forge o versiones no soportadas, sube su JAR a la carpeta del servidor y selecciónalo en la lista de JAR.
 
+## ☕ Apóyame
+
+MineColab Studio es gratis y lo seguirá siendo. Si te sirve y quieres darme un empujoncito para seguir creando herramientas para la comunidad, puedes invitarme a un café con PayPal: **[paypal.me/TXNyxenDEV](https://paypal.me/TXNyxenDEV)**. ¡Gracias! 💜
+
 ## 🧑‍🤝‍🧑 Créditos
 
 - Logo y web por **[TXNyxen Dev Studio](https://txnyxen.github.io/)**.

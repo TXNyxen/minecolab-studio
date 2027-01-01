@@ -122,11 +122,49 @@
   .foot .links{margin-left:auto; display:flex; gap:14px; flex-wrap:wrap; font-size:14px}
   .foot .links a{color:var(--mut)}
   .foot .links a:hover{color:var(--txt)}
+  /* café / apoyo */
+  .btn.coffee{background:linear-gradient(135deg,#ffd76a,#ffb020 55%,#ff8a3d); color:#2a1600; border-color:rgba(255,220,140,.7);
+    box-shadow:0 12px 28px rgba(255,176,32,.28)}
+  .btn.coffee:hover{box-shadow:0 16px 34px rgba(255,176,32,.38)}
+  .support{display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+    background:linear-gradient(160deg, rgba(255,176,32,.10), rgba(255,138,61,.04) 45%, transparent), linear-gradient(180deg, rgba(18,34,47,.86), rgba(14,25,34,.86));
+    border:1px solid rgba(255,186,60,.32); border-radius:22px; padding:22px 24px}
+  .support .cup{flex:none; width:96px; height:96px; border-radius:50%; display:grid; place-items:center; font-size:52px; line-height:1;
+    background:radial-gradient(circle at 50% 60%, rgba(255,176,32,.26), transparent 68%)}
+  .support .cup span{display:block; filter:drop-shadow(0 10px 18px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(255,176,32,.5)); animation:cupbob 3.2s ease-in-out infinite}
+  @keyframes cupbob{50%{transform:translateY(-7px) rotate(-4deg)}}
+  .support .txt{flex:1 1 320px; min-width:0}
+  .support h3{margin:0 0 6px; font-size:clamp(19px,2.4vw,23px); letter-spacing:-.3px}
+  .support p{margin:0 0 12px; color:var(--mut); font-size:15px}
+  .support p b{color:var(--txt); font-weight:650}
+  .support .acts{display:flex; gap:10px; flex-wrap:wrap}
+  .support .tiny{margin:10px 0 0; font-size:13px; color:var(--mut)}
+  .fab-coffee{position:fixed; right:18px; bottom:18px; z-index:40; display:inline-flex; align-items:center; gap:9px;
+    padding:12px 17px; border-radius:999px; font-size:14.5px; font-weight:800; color:#2a1600;
+    background:linear-gradient(135deg,#ffd76a,#ffb020 55%,#ff8a3d); border:1px solid rgba(255,220,140,.7);
+    box-shadow:0 14px 34px -12px #ffb020; transition:transform .16s ease, box-shadow .16s ease;
+    animation:fabpulse 2.6s ease-in-out infinite}
+  .fab-coffee:hover{text-decoration:none; color:#2a1600; transform:translateY(-3px) scale(1.03); box-shadow:0 18px 40px -12px #ffb020}
+  .fab-coffee .fab-cup{font-size:19px; line-height:1; display:inline-block; animation:cupbob 3.2s ease-in-out infinite}
+  @keyframes fabpulse{
+    0%,100%{box-shadow:0 14px 34px -12px #ffb020, 0 0 0 0 rgba(255,176,32,.5)}
+    50%{box-shadow:0 14px 34px -12px #ffb020, 0 0 0 10px rgba(255,176,32,0)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .support .cup span, .fab-coffee, .fab-coffee .fab-cup{animation:none}
+  }
   @media (max-width:640px){
     .hero{padding-top:40px}
     .hero .logo{width:136px; height:136px; border-radius:28px}
     nav a:not(.gh){display:none}
     .foot .links{margin-left:0}
+    .support{padding:18px; text-align:center}
+    .support .cup{margin:0 auto}
+    .support .acts{justify-content:center}
+    .fab-coffee{right:12px; bottom:12px; padding:11px 15px}
+    .fab-coffee .fab-txt{display:none}
+    .fab-coffee .fab-cup{font-size:22px}
+    footer{padding-bottom:64px}
   }
 </style>
 </head>
@@ -142,6 +180,7 @@
       <a href="#caracteristicas">Características</a>
       <a href="#como-usar">Cómo usar</a>
       <a href="#notas">Notas</a>
+      <a href="#apoyame">☕ Apóyame</a>
       <a class="gh" href="https://github.com/TXNyxen/minecolab-studio" target="_blank" rel="noopener">GitHub ↗</a>
     </nav>
   </div>
@@ -159,6 +198,7 @@
         <a class="btn primary" href="https://colab.research.google.com/github/TXNyxen/minecolab-studio/blob/main/MineColab_Studio.ipynb" target="_blank" rel="noopener">▶ Abrir en Colab</a>
         <a class="btn" href="https://github.com/TXNyxen/minecolab-studio" target="_blank" rel="noopener">Ver en GitHub</a>
         <a class="btn ghost" id="dl-btn" href="https://github.com/TXNyxen/minecolab-studio/releases/latest/download/MineColab_Studio.ipynb">⬇ Descargar .ipynb</a>
+        <a class="btn coffee" href="https://paypal.me/TXNyxenDEV" target="_blank" rel="noopener">☕ Invítame a un café</a>
       </div>
       <div class="chips">
         <span class="chip"><i>🧩</i>4 motores</span>
@@ -259,8 +299,28 @@
       </ul>
     </section>
 
+    <section id="apoyame">
+      <div class="shead"><span class="tag">Apóyame</span><h2>¿Me invitas a un café? ☕</h2></div>
+      <div class="support">
+        <div class="cup" aria-hidden="true"><span>☕</span></div>
+        <div class="txt">
+          <h3>MineColab Studio es gratis y lo seguirá siendo 💜</h3>
+          <p>Si te sirve y quieres darme un empujoncito para seguir creando herramientas <b>gratis para la comunidad</b>, puedes invitarme a un café con PayPal. Cada café se convierte en horas de pruebas y mejoras para el proyecto.</p>
+          <div class="acts">
+            <a class="btn coffee" href="https://paypal.me/TXNyxenDEV" target="_blank" rel="noopener">☕ Invítame a un café con PayPal</a>
+            <a class="btn ghost" href="https://txnyxen.github.io/" target="_blank" rel="noopener">🌐 TXNyxen Dev Studio</a>
+          </div>
+          <p class="tiny">Se abre PayPal en una pestaña nueva y tú eliges el monto, sin compromiso. Enlace directo: <b>paypal.me/TXNyxenDEV</b></p>
+        </div>
+      </div>
+    </section>
+
   </div>
 </main>
+
+<a class="fab-coffee" href="https://paypal.me/TXNyxenDEV" target="_blank" rel="noopener" title="Invitame a un cafe con PayPal" aria-label="Invitame a un cafe con PayPal">
+  <span class="fab-cup" aria-hidden="true">☕</span><span class="fab-txt">Invítame un café</span>
+</a>
 
 <footer>
   <div class="wrap foot">
@@ -270,6 +330,7 @@
       <span>Hecho por <em>TXNYXEN DEV</em> · inspirado en MineColab</span>
     </div>
     <div class="links">
+      <a href="https://paypal.me/TXNyxenDEV" target="_blank" rel="noopener">☕ Invítame un café</a>
       <a href="https://txnyxen.github.io/" target="_blank" rel="noopener">TXNyxen Dev Studio</a>
       <a href="https://github.com/TXNyxen/minecolab-studio" target="_blank" rel="noopener">Repositorio</a>
       <a href="https://colab.research.google.com/github/TXNyxen/minecolab-studio/blob/main/MineColab_Studio.ipynb" target="_blank" rel="noopener">Abrir en Colab</a>
