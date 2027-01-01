@@ -5,6 +5,7 @@
 # ⛏️ MineColab Studio
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/TXNyxen/minecolab-studio/blob/main/MineColab_Studio.ipynb)
+[![Descargar .ipynb](https://img.shields.io/badge/Descargar-.ipynb-34d399)](https://github.com/TXNyxen/minecolab-studio/releases/latest/download/MineColab_Studio.ipynb)
 [![Web](https://img.shields.io/badge/Web-txnyxen.github.io%2Fminecolab--studio-34d399)](https://txnyxen.github.io/minecolab-studio/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
