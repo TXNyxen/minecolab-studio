@@ -62,7 +62,7 @@ Mi unidad/
 
 ## 🧑‍🤝‍🧑 Créditos
 
-- Logo y web por **TXNyxen Dev**.
+- Logo y web por **[TXNyxen Dev Studio](https://txnyxen.github.io/)**.
 - Inspirado en **MineColab**.
 - Túnel público con [play it](https://playit.gg).
 - Motores: [PaperMC](https://papermc.io), [Purpur](https://purpurmc.org), [Fabric](https://fabricmc.net) y el servidor oficial de Minecraft (Mojang).
