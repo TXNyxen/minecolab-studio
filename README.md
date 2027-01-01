@@ -1,6 +1,11 @@
+<p align="center">
+  <img src="docs/assets/txnyxen-dev-logo.png" alt="TXNyxen Dev" width="210">
+</p>
+
 # ⛏️ MineColab Studio
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/TXNyxen/minecolab-studio/blob/main/MineColab_Studio.ipynb)
+[![Web](https://img.shields.io/badge/Web-txnyxen.github.io%2Fminecolab--studio-34d399)](https://txnyxen.github.io/minecolab-studio/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Servidor de Minecraft en Google Colab** con el mundo guardado en **Google Drive** y túnel público con **[play it](https://playit.gg)**, con una interfaz propia: panel oscuro, 4 temas de color, consola interactiva, barra de progreso y chips de estado.
@@ -56,6 +61,7 @@ Mi unidad/
 
 ## 🧑‍🤝‍🧑 Créditos
 
+- Logo y web por **TXNyxen Dev**.
 - Inspirado en **MineColab**.
 - Túnel público con [play it](https://playit.gg).
 - Motores: [PaperMC](https://papermc.io), [Purpur](https://purpurmc.org), [Fabric](https://fabricmc.net) y el servidor oficial de Minecraft (Mojang).

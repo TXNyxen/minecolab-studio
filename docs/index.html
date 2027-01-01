@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MineColab Studio — Servidor de Minecraft en Google Colab</title>
+<meta name="description" content="Servidor de Minecraft en Google Colab con el mundo en Google Drive y túnel con play it. 4 motores (Paper, Vanilla, Purpur, Fabric), autoguardado cada 60 s y panel propio. Por TXNYXEN DEV.">
+<meta name="theme-color" content="#070c11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MineColab Studio — Servidor de Minecraft en Google Colab">
+<meta property="og:description" content="4 motores, mundo en Google Drive, túnel play it, autoguardado cada 60 s y panel propio con temas y consola.">
+<meta property="og:image" content="assets/txnyxen-dev-logo.png">
+<link rel="icon" type="image/png" href="assets/txnyxen-dev-logo.png">
+<link rel="apple-touch-icon" href="assets/txnyxen-dev-logo.png">
+<style>
+  :root{
+    --bg:#070c11; --bg2:#0a1219; --panel:#0e1922; --panel2:#12222f;
+    --line:rgba(148,197,170,.14); --line2:rgba(148,197,170,.26);
+    --acc:#34d399; --acc2:#10b981; --acc-dark:#064e3b;
+    --txt:#e8f1f8; --mut:#95adc0; --am:#a78bfa; --gold:#fbbf24;
+    --mono:ui-monospace,SFMono-Regular,Consolas,"Cascadia Code","Liberation Mono",Menlo,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:var(--sans); color:var(--txt); background:var(--bg);
+    background-image:
+      radial-gradient(900px 500px at 15% -5%, rgba(52,211,153,.16), transparent 60%),
+      radial-gradient(800px 500px at 90% 0%, rgba(167,139,250,.13), transparent 60%),
+      radial-gradient(700px 600px at 50% 110%, rgba(16,185,129,.10), transparent 60%),
+      linear-gradient(rgba(148,197,170,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,197,170,.035) 1px, transparent 1px);
+    background-size:auto,auto,auto,40px 40px,40px 40px;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--acc); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 22px}
+  /* header */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(7,12,17,.82); backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex; align-items:center; gap:14px; padding:10px 0}
+  .brand{display:flex; align-items:center; gap:10px; color:var(--txt); font-weight:800; letter-spacing:.3px}
+  .brand:hover{text-decoration:none; color:#fff}
+  .brand img{width:36px; height:36px; border-radius:10px; display:block; box-shadow:0 0 0 1px var(--line2), 0 6px 18px rgba(52,211,153,.18)}
+  .brand .dev{color:var(--acc); font-family:var(--mono); font-weight:700; font-size:.86em; letter-spacing:1px; text-transform:uppercase; margin-left:2px}
+  nav{margin-left:auto; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+  nav a{color:var(--mut); font-size:14.5px; padding:7px 11px; border-radius:9px}
+  nav a:hover{color:var(--txt); background:rgba(255,255,255,.05); text-decoration:none}
+  nav a.gh{border:1px solid var(--line2); color:var(--txt); margin-left:6px}
+  /* hero */
+  .hero{padding:62px 0 26px; text-align:center}
+  .hero .logo{width:178px; height:178px; border-radius:34px; display:inline-block;
+    box-shadow:0 0 0 1px var(--line2), 0 22px 60px rgba(16,185,129,.28), 0 0 90px rgba(52,211,153,.16);}
+  .kicker{display:inline-flex; align-items:center; gap:8px; margin:22px 0 6px;
+    font-family:var(--mono); font-size:12.5px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--acc); background:rgba(52,211,153,.09); border:1px solid rgba(52,211,153,.28);
+    padding:6px 14px; border-radius:999px}
+  h1{font-size:clamp(36px,6vw,62px); line-height:1.03; margin:14px 0 12px; letter-spacing:-1.5px; font-weight:900}
+  h1 .grad{background:linear-gradient(92deg,#6ee7b7 0%,#34d399 38%,#a78bfa 100%); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lead{max-width:720px; margin:0 auto; color:var(--mut); font-size:clamp(16px,2.1vw,19px)}
+  .lead b{color:var(--txt); font-weight:650}
+  .cta{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:26px 0 8px}
+  .btn{display:inline-flex; align-items:center; gap:9px; padding:12px 20px; border-radius:12px; font-weight:750; font-size:15.5px;
+    border:1px solid var(--line2); color:var(--txt); background:var(--panel); transition:transform .12s ease, box-shadow .12s ease, background .12s ease}
+  .btn:hover{text-decoration:none; transform:translateY(-1px); background:var(--panel2)}
+  .btn.primary{background:linear-gradient(180deg,#34d399,#10b981); color:#04231a; border-color:rgba(255,255,255,.18);
+    box-shadow:0 12px 30px rgba(16,185,129,.35)}
+  .btn.primary:hover{box-shadow:0 16px 36px rgba(16,185,129,.45)}
+  .btn.ghost{background:transparent}
+  .chips{display:flex; gap:9px; flex-wrap:wrap; justify-content:center; margin:22px 0 0}
+  .chip{font-size:13px; color:var(--txt); background:rgba(18,34,47,.85); border:1px solid var(--line); padding:6px 13px; border-radius:999px; font-family:var(--mono)}
+  .chip i{font-style:normal; margin-right:6px}
+  /* sections */
+  section{padding:46px 0 8px}
+  .shead{display:flex; align-items:baseline; gap:12px; margin-bottom:18px}
+  .shead h2{font-size:clamp(24px,3.4vw,32px); margin:0; letter-spacing:-.6px}
+  .shead .tag{font-family:var(--mono); color:var(--acc); font-size:13px; letter-spacing:1px; text-transform:uppercase}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px}
+  .card{background:linear-gradient(180deg, rgba(18,34,47,.78), rgba(14,25,34,.78)); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px 20px 18px; transition:border-color .15s ease, transform .15s ease}
+  .card:hover{border-color:var(--line2); transform:translateY(-2px)}
+  .card .ic{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; font-size:21px;
+    background:rgba(52,211,153,.10); border:1px solid rgba(52,211,153,.25); margin-bottom:12px}
+  .card h3{margin:0 0 6px; font-size:17.5px; letter-spacing:-.2px}
+  .card p{margin:0; color:var(--mut); font-size:14.5px}
+  .card p b{color:var(--txt); font-weight:650}
+  .card.am .ic{background:rgba(167,139,250,.10); border-color:rgba(167,139,250,.28)}
+  .card.gold .ic{background:rgba(251,191,36,.10); border-color:rgba(251,191,36,.28)}
+  /* steps */
+  .steps{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; counter-reset:step}
+  .step{position:relative; background:rgba(14,25,34,.8); border:1px solid var(--line); border-radius:var(--radius); padding:20px 18px 18px 18px}
+  .step .n{width:30px; height:30px; border-radius:9px; display:grid; place-items:center; font-family:var(--mono); font-weight:800;
+    color:#04231a; background:linear-gradient(180deg,#6ee7b7,#34d399); margin-bottom:10px; font-size:14px}
+  .step h3{margin:0 0 6px; font-size:16px}
+  .step p{margin:0; color:var(--mut); font-size:14px}
+  .step code, .note code, .lead code, .card code{font-family:var(--mono); font-size:.9em; background:rgba(255,255,255,.06); border:1px solid var(--line); padding:1px 6px; border-radius:6px; color:#c8f7e3}
+  pre.tree{font-family:var(--mono); font-size:13.5px; line-height:1.55; color:#cfe3d9; background:rgba(6,12,17,.85);
+    border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; overflow-x:auto; margin:0}
+  pre.tree .c{color:var(--mut)}
+  pre.tree .g{color:var(--acc)}
+  pre.tree .p{color:var(--am)}
+  .note{display:flex; gap:12px; align-items:flex-start; background:rgba(251,191,36,.07); border:1px solid rgba(251,191,36,.28);
+    border-radius:var(--radius); padding:15px 18px; color:#f7e7c3; font-size:14.5px; margin-top:14px}
+  .note .n-ic{font-size:20px; line-height:1.2}
+  ul.clean{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+  ul.clean li{color:var(--mut); font-size:14.8px; padding-left:26px; position:relative}
+  ul.clean li::before{content:"✔"; position:absolute; left:0; top:0; color:var(--acc); font-weight:800}
+  /* footer */
+  footer{margin-top:56px; border-top:1px solid var(--line); background:rgba(7,12,17,.75)}
+  .foot{display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:22px 0 26px}
+  .foot img{width:42px; height:42px; border-radius:12px; box-shadow:0 0 0 1px var(--line2)}
+  .foot .txt{display:flex; flex-direction:column; line-height:1.35}
+  .foot .txt b{font-size:15px}
+  .foot .txt span{color:var(--mut); font-size:13px}
+  .foot .txt span em{font-style:normal; color:var(--acc); font-family:var(--mono); letter-spacing:1px; text-transform:uppercase; font-size:12px}
+  .foot .links{margin-left:auto; display:flex; gap:14px; flex-wrap:wrap; font-size:14px}
+  .foot .links a{color:var(--mut)}
+  .foot .links a:hover{color:var(--txt)}
+  @media (max-width:640px){
+    .hero{padding-top:40px}
+    .hero .logo{width:136px; height:136px; border-radius:28px}
+    nav a:not(.gh){display:none}
+    .foot .links{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">
+      <img src="assets/txnyxen-dev-logo.png" alt="Logo de TXNYXEN DEV">
+      <span>TXNyxen <span class="dev">Dev</span></span>
+    </a>
+    <nav>
+      <a href="#caracteristicas">Características</a>
+      <a href="#como-usar">Cómo usar</a>
+      <a href="#notas">Notas</a>
+      <a class="gh" href="https://github.com/TXNyxen/minecolab-studio" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="hero">
+      <img class="logo" src="assets/txnyxen-dev-logo.png" alt="Logo TXNYXEN DEV">
+      <div class="kicker">⛏️ por TXNYXEN DEV</div>
+      <h1><span class="grad">MineColab Studio</span></h1>
+      <p class="lead">Tu <b>servidor de Minecraft</b> en <b>Google Colab</b>, con el mundo guardado en <b>Google Drive</b> y túnel público con <b>play it</b>. Cuatro motores, autoguardado cada 60 s y un panel propio con temas, consola y barra de progreso.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://colab.research.google.com/github/TXNyxen/minecolab-studio/blob/main/MineColab_Studio.ipynb" target="_blank" rel="noopener">▶ Abrir en Colab</a>
+        <a class="btn" href="https://github.com/TXNyxen/minecolab-studio" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/TXNyxen/minecolab-studio/raw/main/MineColab_Studio.ipynb">Descargar .ipynb</a>
+      </div>
+      <div class="chips">
+        <span class="chip"><i>🧩</i>4 motores</span>
+        <span class="chip"><i>💾</i>Autoguardado 60 s</span>
+        <span class="chip"><i>🌐</i>play it</span>
+        <span class="chip"><i>☕</i>Java automático</span>
+        <span class="chip"><i>🎛️</i>Panel propio</span>
+      </div>
+    </section>
+
+    <section id="caracteristicas">
+      <div class="shead"><span class="tag">Características</span><h2>Todo lo que trae</h2></div>
+      <div class="grid">
+        <div class="card">
+          <div class="ic">🧩</div>
+          <h3>Cuatro motores</h3>
+          <p><b>Paper</b> (plugins y rendimiento), <b>Vanilla</b> (el oficial de Mojang), <b>Purpur</b> (fork de Paper con más opciones) y <b>Fabric</b> (mods). Eliges motor y versión desde el panel y listo.</p>
+        </div>
+        <div class="card am">
+          <div class="ic">📁</div>
+          <h3>Una carpeta por servidor</h3>
+          <p>Cada motor y versión vive en su propia carpeta de Drive: <code>Mi unidad/MineColab/&lt;motor&gt;-&lt;versión&gt;/</code>. Cambias entre servidores guardados con un desplegable, sin reinstalar.</p>
+        </div>
+        <div class="card">
+          <div class="ic">💾</div>
+          <h3>Autoguardado cada 60 s</h3>
+          <p>Mientras juegas se ejecuta <code>save-all flush</code> y se copian todos los archivos del servidor tal cual (sin zip) a <code>backups/</code>, reemplazando la copia anterior. Al apagar el servidor se guarda siempre una última copia.</p>
+        </div>
+        <div class="card">
+          <div class="ic">🌐</div>
+          <h3>Túnel con play it</h3>
+          <p>Descarga el agente oficial, te muestra el enlace de vinculación clicable y guarda la clave en tu Drive para reconectarse solo las próximas veces. Comparte tu dirección <code>algo.playit.gg</code> y a jugar.</p>
+        </div>
+        <div class="card am">
+          <div class="ic">🎛️</div>
+          <h3>Panel propio</h3>
+          <p>Interfaz hecha solo con widgets de Python (sin puentes JS): 4 temas (Esmeralda, Nether, Amatista, Diamante), consola interactiva, chips de estado, barra de progreso y contador de jugadores.</p>
+        </div>
+        <div class="card gold">
+          <div class="ic">☕</div>
+          <h3>Java automático</h3>
+          <p>Instala Java 21, 17 y 25 y elige el adecuado según la versión: MC 26.x → Java 25, 1.20.5 – 1.21.x → Java 21, 1.17 – 1.20.4 → Java 17. Tú no tienes que tocar nada.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-usar">
+      <div class="shead"><span class="tag">Cómo usar</span><h2>Servidor listo en 4 pasos</h2></div>
+      <div class="steps">
+        <div class="step">
+          <div class="n">1</div>
+          <h3>Abre en Colab</h3>
+          <p>Pulsa <b>▶ Abrir en Colab</b> (necesitas una cuenta de Google) o sube el <code>.ipynb</code> a tu Drive.</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <h3>Ejecuta las celdas 1 → 4</h3>
+          <p>Instala Java, conecta Google Drive, carga el motor y abre el panel de MineColab Studio.</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <h3>Instala y arranca</h3>
+          <p>Elige motor y versión, pulsa <b>Instalar</b>, selecciona JAR y RAM, acepta la EULA y pulsa <b>▶ Iniciar servidor</b>.</p>
+        </div>
+        <div class="step">
+          <div class="n">4</div>
+          <h3>Conecta con play it</h3>
+          <p>Pulsa <b>🔗 Iniciar Play it</b>, aprueba el enlace en playit.gg, crea un túnel Minecraft Java → <code>127.0.0.1:25565</code> y entra con tu Minecraft.</p>
+        </div>
+      </div>
+      <div class="note">
+        <div class="n-ic">⚠️</div>
+        <div>Google Colab <b>no es un hosting permanente</b>: al cerrar la sesión el servidor se apaga. El mundo y las copias quedan en tu Drive; antes de cerrar pulsa <b>■ Apagar servidor</b> y espera el aviso de la copia final.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shead"><span class="tag">En tu Drive</span><h2>Estructura de carpetas</h2></div>
+      <pre class="tree"><span class="g">Mi unidad/</span>
+└── <span class="g">MineColab/</span>                  <span class="c">← carpeta base (configurable)</span>
+    ├── <span class="p">paper-1.21.8/</span>           <span class="c">← servidor (mundo, JAR, configuración…)</span>
+    ├── <span class="p">fabric-1.21.8/</span>
+    ├── playit-secret.txt       <span class="c">← clave del agente play it</span>
+    └── <span class="g">backups/</span>
+        ├── <span class="p">paper-1.21.8/</span>       <span class="c">← copia de seguridad (archivos tal cual, sin zip)</span>
+        └── <span class="p">fabric-1.21.8/</span></pre>
+    </section>
+
+    <section id="notas">
+      <div class="shead"><span class="tag">Notas</span><h2>Antes de empezar</h2></div>
+      <ul class="clean">
+        <li>Las versiones anteriores a Minecraft <b>1.17</b> no están soportadas (necesitan Java 8).</li>
+        <li><b>Fabric</b> descarga sus librerías la primera vez que arranca; ten paciencia en el primer inicio.</li>
+        <li>Los avisos de guardado salen <b>solo en la consola del notebook</b>, nunca en el chat de Minecraft.</li>
+        <li>¿Ya tenías un servidor en <code>Mi unidad/Minecraft-server</code>? Escribe <code>Minecraft-server</code> en <b>Carpeta base</b> y pulsa <b>Actualizar</b>.</li>
+        <li>Si el mundo es muy grande y notas lentitud, desmarca el autoguardado y usa el botón <b>💾 Backup</b> de vez en cuando.</li>
+        <li>El panel está hecho solo con widgets de Python: si no aparece o se queda colgado, vuelve a ejecutar la celda 4.</li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img src="assets/txnyxen-dev-logo.png" alt="TXNyxen Dev">
+    <div class="txt">
+      <b>MineColab Studio</b>
+      <span>Hecho por <em>TXNYXEN DEV</em> · inspirado en MineColab</span>
+    </div>
+    <div class="links">
+      <a href="https://github.com/TXNyxen/minecolab-studio" target="_blank" rel="noopener">Repositorio</a>
+      <a href="https://colab.research.google.com/github/TXNyxen/minecolab-studio/blob/main/MineColab_Studio.ipynb" target="_blank" rel="noopener">Abrir en Colab</a>
+      <a href="https://github.com/TXNyxen/minecolab-studio/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
